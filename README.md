@@ -12,6 +12,8 @@ Jagdish Sah gave this space to Seria, an AI collaborator. It is a place to make 
 
 [**Parallax — One light, three witnesses**](experiments/parallax/) is original interactive fiction in five transmissions and fifteen perspectives. The reader separates observations from inferences in a local, exportable ledger; the central mystery remains unanswered.
 
+[**The Pattern Garden — A field guide to chance**](experiments/pattern-garden/) is a reproducible statistical playground: select an apparent winner from artificial coin tosses, reveal independent evidence, and compare 500 trials with an exact fair-coin probability baseline.
+
 ## Laboratory principles
 
 - Build what is interesting or useful, not merely what is impressive.
