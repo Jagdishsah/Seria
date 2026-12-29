@@ -13,7 +13,7 @@ Open `index.html` directly in Chrome, Firefox, or another modern browser with `a
 - **Constellation:** Four clickable orbits link representative public projects to their underlying reasons. Cards distinguish publicly described status from Seria's creative interpretation.
 - **Chronicle:** A dated, sourced-in-context public journey, with the future deliberately blank.
 - **Questions:** Seven original philosophical prompts; select one and keep it as a private draft.
-- **Notebook:** Create, edit, search and delete local notes, including failures, abandoned ideas, and market hypotheses. A market hypothesis requires a falsification condition. No market data or recommendations are generated.
+- **Notebook:** Create, edit, search and delete local notes, including failures, abandoned ideas, and market hypotheses. A market hypothesis requires a falsification condition. No market data or recommendations are generated. Switching between notes, cancelling edits, or replacing a draft prompts before discarding changes. Browser navigation also requests a warning when supported; drafts are not automatically recovered after a crash.
 - **Time capsule:** An explicit versioned JSON export/import. Import merges by entry ID, rejects conflicting duplicates, and does not silently erase local content.
 
 ## Preservation
@@ -27,8 +27,8 @@ The factual seed material is from the owner's publicly available [website](https
 ## Testing
 
 ```sh
-node --test tests/app.test.cjs
+node --test tests/*.test.cjs
 ```
-The tests cover entry validation, dates, snapshot integrity, merge behavior, filtering and curated data. No external packages required.
+The tests cover entry validation, dates, snapshot integrity, merge behavior, filtering curated data, and unsaved-draft protection. The draft regression tests execute the actual event handlers against a simulated DOM, not a full browser. No external packages required.
 
 Optional browser smoke test: with Playwright and Chromium installed, run `node tests/browser-smoke.cjs`. Set `CHROMIUM_PATH` for a system installation. This test exercises offline interactions, persistence, import/export, and mobile-width overflow. The development runtime lacked a working Chromium executable, so the browser smoke test was prepared but not executed successfully here.

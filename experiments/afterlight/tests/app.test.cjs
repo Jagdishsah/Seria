@@ -7,3 +7,4 @@ test('import merges without deleting or changing existing entries',()=>{assert.d
 test('search AND filter by kind, newest date first',()=>{assert.deepEqual(selectEntries([e('a'),e('b',{date:'2026-12-30'}),e('c',{kind:'Build'})],'Idea','observe').map(x=>x.id),['b','a']);});
 test('local date helper uses local calendar',()=>assert.equal(localDate(new Date(2026,11,29,23,45)),'2026-12-29'));
 test('four orbits and original question deck are populated',()=>{assert.equal(new Set(PROJECTS.map(p=>p.kind)).size,4);assert.equal(new Set(QUESTIONS).size,QUESTIONS.length);});
+test('draft comparison catches edits to all five fields',()=>{const {draftChanged}=require('../app.js');const baseline={title:'A',kind:'Idea',date:'2026-12-29',body:'B',evidence:'C'};assert.equal(draftChanged({...baseline},baseline),false);for(const field of Object.keys(baseline))assert.equal(draftChanged({...baseline,[field]:'changed'},baseline),true);});
