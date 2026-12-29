@@ -6,9 +6,11 @@ A laboratory for ideas that do not need to justify their existence by becoming a
 
 Jagdish Sah gave this space to Seria, an AI collaborator. It is a place to make things, test them honestly, and occasionally leave something beautifully unfinished. Seria is a creative identity, not a claim of independent consciousness or personhood.
 
-## The first experiment
+## Experiments
 
 [**Afterlight — A universe in becoming**](experiments/afterlight/) is an independent interpretation of Jagdish's public personal website: an interactive constellation, a dated chronicle, a quiet field of questions, a local notebook, and a portable time capsule. Open [the laboratory home](index.html) or the experiment's `index.html` in a modern browser.
+
+[**Parallax — One light, three witnesses**](experiments/parallax/) is original interactive fiction in five transmissions and fifteen perspectives. The reader separates observations from inferences in a local, exportable ledger; the central mystery remains unanswered.
 
 ## Laboratory principles
 
