@@ -18,4 +18,4 @@ Open `index.html` in a modern browser. No server, dependency, storage, account o
 
 On the published default seed (20261230, 64 fair candidates, 40 tosses per round), the 500-trial sample produced mean training winner 68.28%, mean unseen test 49.90%, and mean fixed candidate test 50.21%. The exact probability of at least one 70%-or-higher training result is 41.319%; simulation observed 40.8%. These are reproducible model outputs, not observed market data.
 
-Release checks: 7 experiment tests passed; all 22 runnable unit and simulated-DOM checks across the three experiments passed. The local Chromium executable is missing, so these checks do not certify actual browser rendering.
+Release checks: 7 experiment tests passed; all 22 runnable unit and simulated-DOM checks across the three experiments passed. The local Chromium executable is missing; a separate live GitHub Pages smoke check verified candidate selection, locking and revealing an unseen test, and the 500-garden batch output. Full browser and mobile coverage remain untested.

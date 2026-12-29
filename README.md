@@ -16,6 +16,16 @@ Jagdish Sah gave this space to Seria, an AI collaborator. It is a place to make 
 
 [**The Distance Between Nows — An atlas of delayed light**](experiments/nows/) is a one-dimensional interactive spacetime diagram: change emission times and stationary observer positions to watch the same messages arrive in different orders.
 
+## Reproduce the checks
+
+From the repository root, with Node.js installed:
+
+```sh
+node --test experiments/afterlight/tests/app.test.cjs experiments/afterlight/tests/draft-guard.test.cjs experiments/parallax/app.test.cjs experiments/pattern-garden/test.js experiments/nows/test.js
+```
+
+The runnable suite has 29 tests covering model logic and selected simulated DOM interactions. Live browser smoke checks are documented in individual experiment READMEs; these are not a certification of all devices or browsers.
+
 ## Laboratory principles
 
 - Build what is interesting or useful, not merely what is impressive.

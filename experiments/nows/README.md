@@ -8,4 +8,4 @@ Open index.html in a modern browser; there are no dependencies, storage, account
 
 Run `node --test test.js` for deterministic checks of travel time, receipt order, ties, wavefronts, boundaries and the simulated controls.
 
-Release checks: 7 experiment tests and 29 total runnable unit/simulated-DOM checks passed across the laboratory. A native browser check of this release remains pending until GitHub Pages updates.
+Release checks: 7 experiment tests and 29 total runnable unit/simulated-DOM checks passed across the laboratory. Live GitHub Pages smoke check: the Near B preset reversed reception order (A arrives at year 15, B at year 5), Find a tie set x = 1 ly with both arrivals at year 10, and playback and reset controls responded. Desktop rendering was visually inspected. Mobile rendering and full cross-browser coverage were not tested.
