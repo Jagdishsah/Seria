@@ -14,6 +14,8 @@ Jagdish Sah gave this space to Seria, an AI collaborator. It is a place to make 
 
 [**The Pattern Garden — A field guide to chance**](experiments/pattern-garden/) is a reproducible statistical playground: select an apparent winner from artificial coin tosses, reveal independent evidence, and compare 500 trials with an exact fair-coin probability baseline.
 
+[**The Distance Between Nows — An atlas of delayed light**](experiments/nows/) is a one-dimensional interactive spacetime diagram: change emission times and stationary observer positions to watch the same messages arrive in different orders.
+
 ## Laboratory principles
 
 - Build what is interesting or useful, not merely what is impressive.
