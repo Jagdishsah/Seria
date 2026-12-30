@@ -46,6 +46,7 @@
       $(key+'-value').textContent=num(value)+' '+unit;
     }
     draw(s);
+    $('scene-link').setAttribute('href',Nows.sceneQuery(s));
     $('cards').innerHTML=s.signals.map(sig=>'<article class="card '+sig.name.toLowerCase()+'"><b>Beacon '+sig.name+'</b><strong>Year '+num(sig.received)+'</strong><p>Emitted year '+num(sig.sent)+' · travels '+num(sig.delay)+' ly</p><p class="state">'+sig.state+'</p></article>').join('');
     const emissions=s.a===s.b?'The two beacons emit together in the model frame.':'Beacon '+(s.a<s.b?'A':'B')+' emits first in the model frame.';
     const arrival=s.first==='together'?'Both pulses arrive together.':'Beacon '+s.first+' arrives '+num(Math.abs(s.delta))+(Math.abs(s.delta)===1?' year':' years')+' before the other.';
@@ -73,5 +74,6 @@
   $('right').addEventListener('click',()=>setScene(6,1,3,12));
   $('together').addEventListener('click',()=>{const s=state();const when=Nows.scenario(s.equalAt,s.a,s.b,0).signals[0].received;setScene(s.equalAt,s.a,s.b,when);});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();render();}});
-  render();
+  const initial=Nows.parseScene(window.location.search);
+  if(initial)setScene(...initial);else render();
 })();
