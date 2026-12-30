@@ -35,6 +35,16 @@ test('invalid scenario is rejected; farthest supported arrival within display',(
   for(const args of [[9,1,3,0],[0,-1,3,0],[0,1,7,0],[0,1,3,25],[NaN,1,3,0]])assert.throws(()=>N.scenario(...args));
   assert.equal(N.scenario(8,6,6,24).signals[0].received,22);
 });
+test('scene links round-trip every slider boundary and half-year values',()=>{
+  for(const x of [-8,-2.5,0,3.5,8])for(const a of [0,6])for(const b of [0,6])for(const t of [0,11.5,24]){
+    const s=N.scenario(x,a,b,t);
+    assert.deepEqual(N.parseScene(N.sceneQuery(s)),[x,a,b,t]);
+  }
+});
+test('malformed, missing, duplicated, out-of-grid and out-of-range scenes fall back',()=>{
+  for(const query of ['', '?x=1&a=2&b=3', '?x=1&x=2&a=2&b=3&t=4', '?x=&a=2&b=3&t=4','?x=9&a=2&b=3&t=4','?x=1.25&a=2&b=3&t=4','?x=1&a=2.5&b=3&t=4','?x=1&a=2&b=3&t=24.5','?x=1&a=2&b=3&t=Infinity','?x=0x1&a=2&b=3&t=4'])assert.equal(N.parseScene(query),null);
+  assert.deepEqual(N.parseScene('?t=4&b=3&a=2&x=-1&extra=ignored'),[-1,2,3,4]);
+});
 test('simulated DOM preserves chosen emissions, changes observer, plays, pauses and resets',()=>{
   class El{
     constructor(){this.value='';this.innerHTML='';this.textContent='';this.events={};this.attrs={};}
@@ -47,7 +57,13 @@ test('simulated DOM preserves chosen emissions, changes observer, plays, pauses 
   for(const [id,value] of Object.entries({observer:0,a:1,b:3,time:0}))els[id].value=String(value);
   const doc={getElementById:id=>els[id],addEventListener(){},hidden:false};
   let interval=null;
-  vm.runInNewContext(fs.readFileSync(__dirname+'/app.js','utf8'),{document:doc,Nows:N,Math,setInterval:cb=>{interval=cb;return 1;},clearInterval:()=>{interval=null;}});
+  const start=search=>vm.runInNewContext(fs.readFileSync(__dirname+'/app.js','utf8'),{document:doc,window:{location:{search}},Nows:N,Math,setInterval:cb=>{interval=cb;return 1;},clearInterval:()=>{interval=null;}});
+  start('?x=6&a=1&b=3&t=12');
+  assert.equal(els.observer.value,'6');
+  assert.equal(els.time.value,'12');
+  assert.equal(els['scene-link'].attrs.href,'?x=6&a=1&b=3&t=12');
+  assert.ok(els.insight.textContent.includes('B arrives 10'));
+  els.reset.fire('click');
   assert.ok(els.insight.textContent.includes('A arrives 2'));
   els.right.fire('click');assert.ok(els.insight.textContent.includes('B arrives 10'));
   els.a.value='2';els.b.value='5';els.a.fire('input');
@@ -57,9 +73,15 @@ test('simulated DOM preserves chosen emissions, changes observer, plays, pauses 
   assert.ok(els.cards.innerHTML.includes('received'));
   els.reset.fire('click');assert.equal(els.time.value,'0');
   els.play.fire('click');interval();assert.equal(els.time.value,'0.5');
+  assert.equal(els['scene-link'].attrs.href,'?x=0&a=1&b=3&t=0.5');
   els.play.fire('click');assert.equal(interval,null);
   els.time.value='23.5';els.time.fire('input');els.play.fire('click');interval();
   assert.equal(els.time.value,'24');assert.equal(interval,null);
   els.play.fire('click');assert.equal(els.time.value,'0');
   assert.ok(els.space.attrs['aria-label'].includes('A arrives year 9'));
+  els.play.fire('click');
+  els.reset.fire('click');
+  start('?x=900&a=1&b=3&t=12');
+  assert.equal(els.observer.value,'0');
+  assert.equal(els['scene-link'].attrs.href,'?x=0&a=1&b=3&t=0');
 });

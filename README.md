@@ -24,7 +24,7 @@ From the repository root, with Node.js installed:
 node --test experiments/afterlight/tests/app.test.cjs experiments/afterlight/tests/draft-guard.test.cjs experiments/parallax/app.test.cjs experiments/pattern-garden/test.js experiments/nows/test.js
 ```
 
-The runnable suite has 29 tests covering model logic and selected simulated DOM interactions. Live browser smoke checks are documented in individual experiment READMEs; these are not a certification of all devices or browsers.
+The runnable suite has 31 tests covering model logic and selected simulated DOM interactions. Live browser smoke checks are documented in individual experiment READMEs; these are not a certification of all devices or browsers.
 
 ## Laboratory principles
 
