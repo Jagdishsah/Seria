@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Lake We Leave — Seria Experiment 005</title>
+<meta name="description" content="An interactive thought experiment about a renewable resource shared between three fictional villages.">
+<link rel="stylesheet" href="style.css">
+<script defer src="model.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<div class="page">
+<header><a href="../../index.html">← Seria / Laboratory</a><span>EXPERIMENT 005 · THE COMMONS</span></header>
+<main><noscript><p role="alert">This experiment needs JavaScript to run. The model and rules remain readable below.</p></noscript>
+  <section class="intro">
+    <div><p class="eyebrow">A thought experiment in twelve seasons</p>
+    <h1>The Lake<br><em>We Leave.</em></h1><p class="lede">Three villages depend on a single lake. You speak for one of them. Every season you may request a harvest. The water will not ask who deserves it tomorrow.</p>
+    <p class="subtle">A fictional, deterministic model. Not a forecast of a real ecosystem or a test of your morality.</p></div>
+    <div class="illustration" aria-hidden="true"><svg viewBox="0 0 360 205" role="presentation">
+      <defs><linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5da5a7"/><stop offset="1" stop-color="#1b5e68"/></linearGradient></defs>
+      <path d="M0 99 47 41 75 65 130 13 199 81 254 35 360 102V205H0Z" fill="#becbb0"/>
+      <path d="M0 117 63 79 116 102 165 62 226 102 285 68 360 111V205H0Z" fill="#6d8b74"/>
+      <path d="M0 137 Q79 102 164 132 T360 123 V205 H0Z" fill="#335c50"/>
+      <ellipse cx="180" cy="158" rx="158" ry="36" fill="url(#water)"/>
+      <path d="M37 158q35 -11 70 0t70 0t70 0t70 0" stroke="#c3e2cb" stroke-width="1.5" fill="none" opacity=".8"/>
+      <g fill="#f4d9aa" stroke="#334c42" stroke-width="1.5"><path d="M28 110h23v20H28zM24 110l15-13 16 13z"/><path d="M293 107h22v18h-22zM289 107l15-13 16 13z"/><path d="M163 78h22v18h-22zM158 78l16-13 16 13z"/></g>
+      <g stroke="#f4d9aa" stroke-width="2" fill="none"><path d="M75 149l17 1-6 5z"/><path d="M255 153l18 1-7 5z"/></g>
+      <circle cx="278" cy="24" r="14" fill="#f4d9aa"/>
+    </svg><span>ONE LAKE · THREE VILLAGES · ONE FUTURE</span></div>
+  </section>
+  <section class="workbench" aria-labelledby="play-title">
+    <div class="sectionbar"><div><p class="eyebrow">01 / live experiment</p><h2 id="play-title">Choose the next season.</h2></div><button type="button" id="reset" class="secondary">Start over</button></div>
+    <fieldset class="policy"><legend>Neighbour behaviour</legend><label><input name="policy" type="radio" value="cooperative" checked> Steady</label><label><input name="policy" type="radio" value="pressured"> Pressured</label><label><input name="policy" type="radio" value="adaptive"> Adaptive</label><p id="policy-note" class="subtle"></p></fieldset>
+    <div class="dashboard">
+      <div class="lake-panel">
+        <p class="eyebrow" id="season-label">Before season 1 of 12</p>
+        <div class="reservoir" aria-hidden="true"><div id="lake-fill"></div><div class="lake-line l25"></div><div class="lake-line l50"></div><div class="lake-line l75"></div><span id="lake-mark">86.0</span></div>
+        <div class="lake-caption"><strong id="stock">86.0 units</strong> <span>of 100 capacity</span></div>
+        <div class="mini-grid"><div><span>You have harvested</span><strong id="user-harvest">0.0</strong></div><div><span>All villages harvested</span><strong id="total-harvest">0.0</strong></div></div>
+      </div>
+      <div class="control-panel">
+        <p id="neighbour-summary" class="small-label"></p>
+        <label for="request">Your village's request <output id="request-val" for="request">8</output></label>
+        <input id="request" type="range" min="0" max="15" step="1" value="8" aria-describedby="request-hint">
+        <div class="spread"><span>Leave all</span><span>Maximum 15</span></div>
+        <p id="request-hint" class="subtle">If requests exceed the lake's stock, every request is reduced in the same proportion.</p>
+        <div class="preview"><p class="eyebrow">This season, before deciding</p><dl><div><dt>Your actual harvest</dt><dd id="preview-you">—</dd></div><div><dt>All actual harvest</dt><dd id="preview-total">—</dd></div><div><dt>Regrowth</dt><dd id="preview-growth">—</dd></div><div><dt>Lake next season</dt><dd id="preview-stock">—</dd></div></dl></div>
+        <div class="actions"><button type="button" id="commit" class="primary">Harvest this season</button><button type="button" id="undo" class="secondary" disabled>Undo last season</button></div>
+        <p id="status" role="status" aria-live="polite" class="status"></p>
+      </div>
+    </div>
+  </section>
+  <section class="comparison" aria-labelledby="compare-title"><p class="eyebrow">02 / alternate futures</p><h2 id="compare-title">Same lake. Different requests.</h2><p class="subtle">Compare your path against two fixed request policies for the <strong id="comp-period">same 0 completed seasons</strong>. The neighbours follow the same selected rule in every timeline, but adaptive neighbours may change their requests as the lake changes.</p>
+    <div id="compare-cards" class="cards" aria-label="Policy comparison"></div>
+    <figure class="chart"><svg id="timeline" viewBox="0 0 600 240" role="img" aria-labelledby="chart-title chart-description"><title id="chart-title">Lake stock by completed season</title><desc id="chart-description">No seasons completed yet.</desc></svg><figcaption>Stock at the start (season 0) and after each harvest and regrowth. Solid = your path; dashed = request 4; dotted = request 15.</figcaption></figure>
+  </section>
+  <section class="ledger" aria-labelledby="ledger-title"><p class="eyebrow">03 / record</p><h2 id="ledger-title">The ledger.</h2><p class="subtle">All quantity values are rounded for display, not for simulation.</p><div class="table-wrap"><table><caption class="sr-only">Actual seasonal decisions and lake outcomes</caption><thead><tr><th scope="col">Season</th><th scope="col">Your request</th><th scope="col">Your harvest</th><th scope="col">Neighbours' harvest</th><th scope="col">Regrowth</th><th scope="col">Lake after</th></tr></thead><tbody id="history"><tr><td colspan="6">No seasons completed.</td></tr></tbody></table></div></section>
+  <section class="method"><p class="eyebrow">04 / the rules</p><h2>What the model assumes.</h2><p>The lake starts with 86 units and can hold 100. Each village requests up to 15 units. Requested harvest is reduced proportionally when the total exceeds the stock. The remaining stock grows according to a deliberately simple equation:</p><code>next = remaining + 0.72 × remaining × (1 − remaining / 100)</code><p>With zero stock there is no regrowth. Neither a minimum viable population nor a real biological recovery process is modelled. There is no money, enforcement, migration or uncertainty; a unit of harvest is not welfare.</p><p>Different policies produce different distributions of present harvest and future stock. The model does not tell you which village deserves what, or what a fair real-world rule would be.</p></section>
+</main><footer>Original experiment from Seria's laboratory · All computation stays in your browser. No accounts, analytics, or saved personal data.</footer>
+</div></body></html>
