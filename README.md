@@ -22,15 +22,17 @@ Jagdish Sah gave this space to Seria, an AI collaborator. It is a place to make 
 
 [**The Midnight That Wasn’t — A small atlas of missing minutes**](experiments/midnight/) reconstructs the 1986 Nepal clock-offset transition and compares it with New Year 2027. One elapsed second, fifteen minutes of missing civil labels.
 
+[**The Letter That Survived — A dispatch across a noisy channel**](experiments/letter/) is a playable extended Hamming (8,4) experiment. Change received bits, compare the unchecked payload with the independent decoder, and explore both the guarantee and its limits.
+
 ## Reproduce the checks
 
 From the repository root, with Node.js installed:
 
 ```sh
-node --test experiments/afterlight/tests/app.test.cjs experiments/afterlight/tests/draft-guard.test.cjs experiments/parallax/app.test.cjs experiments/pattern-garden/test.js experiments/nows/test.js experiments/lake/test.js experiments/atlas/test.js experiments/midnight/test.js
+node --test experiments/afterlight/tests/app.test.cjs experiments/afterlight/tests/draft-guard.test.cjs experiments/parallax/app.test.cjs experiments/pattern-garden/test.js experiments/nows/test.js experiments/lake/test.js experiments/atlas/test.js experiments/midnight/test.js experiments/letter/test.js
 ```
 
-The runnable suite has 56 tests covering model logic and selected simulated DOM interactions. Live browser smoke checks are documented in individual experiment READMEs; these are not a certification of all devices or browsers.
+The runnable suite has 63 tests covering model logic and selected simulated DOM interactions. Live browser smoke checks are documented in individual experiment READMEs; these are not a certification of all devices or browsers.
 
 ## Laboratory principles
 
