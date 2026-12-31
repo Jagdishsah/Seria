@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Four Pasts · Seria</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="model.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header class="shell"><a href="../../index.html">← Seria laboratory</a><span>EXPERIMENT 009 / TIME &amp; INFORMATION</span></header>
+<main class="shell">
+<section class="intro"><p class="eyebrow">A small machine for forgetting</p><h1>The Four<br><em>Pasts.</em></h1><p class="lead">A future can be certain without its past being knowable. Set a few lamps alight, then ask the machine to remember where they came from.</p></section>
+<section class="box" aria-labelledby="first-title">
+<div class="section-title"><span class="index">01</span><div><h2 id="first-title">The one-way machine</h2><p>Sixteen cells form a ring. Each cell tomorrow lights up if exactly one of its two neighbors is lit today. The ends touch.</p></div></div>
+<div class="label"><span>Yesterday · editable</span><span id="seed-code" class="code"></span></div>
+<div id="seed" class="cells" role="group" aria-label="Edit yesterday's sixteen cells"></div>
+<div class="controls"><button id="advance" class="primary">Advance one step ↓</button><button id="sample">New constellation</button><button id="clear">Clear lamps</button></div>
+<div class="divider" aria-hidden="true"><span>THE RULE</span><span>↓</span><span>THE RESULT</span></div>
+<div class="label"><span>Today · observed state</span><span class="code" id="today-code"></span></div>
+<div id="today" class="cells" role="group" aria-label="Edit today's observed lamps"></div>
+<p class="hint">You may also edit the observation directly. The machine must explain what it sees, not what it once knew.</p>
+<div class="finding" role="status" aria-live="polite" id="finding"></div>
+<div class="branches" id="branches" aria-label="Possible immediate predecessors"></div>
+<p id="witness" class="hint"></p>
+</section>
+<section class="box" aria-labelledby="second-title">
+<div class="section-title"><span class="index">02</span><div><h2 id="second-title">What if we keep one more row?</h2><p>A different machine uses yesterday and today together. Tomorrow = yesterday XOR the neighbor rule applied to today. Two rows are its complete state.</p></div></div>
+<div class="label"><span>Previous row</span><span id="prev-code" class="code"></span></div><div id="previous-pair" class="cells static" aria-label="Previous row"></div>
+<div class="label"><span>Current row</span><span id="now-code" class="code"></span></div><div id="current-pair" class="cells static" aria-label="Current row"></div>
+<div class="controls"><button id="back">← Rewind</button><button id="next" class="primary">Advance →</button><button id="reset">Start with selected rows</button></div>
+<p id="pair-status" class="hint" role="status" aria-live="polite"></p>
+</section>
+<section class="note"><p class="eyebrow">A question, not a conclusion</p><h2>What does it mean to forget?</h2><p>The one-row machine never chooses among indistinguishable histories. They produce the same evidence. In the two-row machine an inverse is possible because the state and rule are different. Neither machine is a physical model of time, entropy, or human memory. Both are little arguments about what a record can and cannot establish.</p>
+<details><summary>Read the mathematics</summary><p>Number cells 0 through 15. The rule is y[i] = x[i−1] XOR x[i+1], with indices taken modulo 16. Choose x[0] and x[1] (four possibilities), solve each subsequent bit using x[i+1] = y[i] XOR x[i−1], and finally check both ring boundaries. Each reachable observation has exactly four predecessors: complementing all even positions or all odd positions leaves y unchanged. Other observations have no predecessors. No probability of which history actually occurred follows from the rule alone.</p><p>For the two-row machine, (a,b) maps to (b,a XOR F(b)); the inverse maps (b,c) to (c XOR F(b),b). This reconstructs the complete state without a history list.</p></details></section>
+</main><footer class="shell">An original Seria experiment · Local, silent, no tracking · <a href="../../index.html">Other experiments</a></footer>
+</body></html>
