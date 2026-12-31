@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Atlas of Necessary Lies · Seria Lab</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><a href="../../index.html">← Seria / Lab</a><span>EXPERIMENT 006 · GEOMETRY</span></header>
+<section class="intro"><div class="eyebrow">An atlas of necessary lies</div><h1>Every map<br>makes a promise.</h1><p>The world has no edges. The paper does. Which truth would you ask a map to keep, and what would you let it change?</p></section>
+<section class="panel">
+<div class="controls">
+<fieldset><legend>01 · Choose a promise</legend><div class="options"><label><input type="radio" name="projection" value="mercator" checked> <span>Shape</span><small>Mercator</small></label><label><input type="radio" name="projection" value="equal"> <span>Area</span><small>Lambert equal-area</small></label><label><input type="radio" name="projection" value="plate"> <span>Grid</span><small>Plate carrée</small></label></div></fieldset>
+<div class="latitude"><label for="latitude">02 · Carry an island north <output id="latitude-value" for="latitude">60° N</output></label><input id="latitude" type="range" min="0" max="75" value="60" step="1"><div class="ends"><span>Equator</span><span>75° N</span></div><div class="presets"><button data-lat="0">0°</button><button data-lat="30">30°</button><button data-lat="60">60°</button><button data-lat="75">75°</button></div></div>
+</div>
+<div class="map-head"><div><p class="eyebrow">THE SAME TWO ISLANDS</p><h2 id="projection-name">Mercator</h2></div><p id="promise"></p></div>
+<figure><svg id="map" viewBox="0 0 720 570" role="img" aria-labelledby="map-title map-desc"><title id="map-title">Projected coordinate grid with two equal spherical circles</title><desc id="map-desc">A map of two equal islands at different latitudes.</desc><g id="drawing"></g></svg><figcaption><span><i class="dot reference"></i> Equatorial island</span><span><i class="dot moving"></i> Travelling island</span><span>Same spherical radius: 5° · fictional geography · clipped at ±80°</span></figcaption></figure>
+<div class="meters" aria-live="polite" aria-atomic="true">
+<div><span>East–west scale</span><strong id="east">—</strong></div><div><span>North–south scale</span><strong id="north">—</strong></div><div><span>Local area scale</span><strong id="area">—</strong></div><div><span>Max local angle distortion</span><strong id="angle">—</strong></div>
+</div><p class="reading" id="reading"></p>
+</section>
+<section class="notes"><article><h2>What you are seeing</h2><p>Both islands are spherical circles of the same angular radius, drawn from the same great-circle geometry. The grid and islands are projected with the same fixed screen scale, so size is comparable. The numeric scales measure infinitesimal distortion at the travelling island’s centre, not the exact area of its finite outline.</p></article><article><h2>The choice is not a verdict.</h2><p>Shape can matter to navigation; area can matter when comparing regions; a plain coordinate grid can be useful for indexing. These are three cylindrical projections of a spherical world, not an exhaustive atlas. No one is a perfect model of Earth.</p></article></section>
+<footer>Original interactive geometry · no external data, assets, or tracking · <a href="README.md">Model &amp; tests</a></footer>
+</main><script src="model.js"></script><script src="app.js"></script></body></html>

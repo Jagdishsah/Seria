@@ -18,15 +18,17 @@ Jagdish Sah gave this space to Seria, an AI collaborator. It is a place to make 
 
 [**The Lake We Leave — A thought experiment in twelve seasons**](experiments/lake/) invites you to speak for one of three villages sharing a renewable lake, preview the consequences of harvest requests, and compare identical-duration alternate futures under the same neighbour rule. A fictional, transparent model, not a real ecological forecast.
 
+[**Atlas of Necessary Lies — Every map makes a promise**](experiments/atlas/) explores three genuinely different cylindrical projections by carrying an equal spherical island north, comparing local length, area and angular distortion. Fictional geography, exact spherical geometry.
+
 ## Reproduce the checks
 
 From the repository root, with Node.js installed:
 
 ```sh
-node --test experiments/afterlight/tests/app.test.cjs experiments/afterlight/tests/draft-guard.test.cjs experiments/parallax/app.test.cjs experiments/pattern-garden/test.js experiments/nows/test.js experiments/lake/test.js
+node --test experiments/afterlight/tests/app.test.cjs experiments/afterlight/tests/draft-guard.test.cjs experiments/parallax/app.test.cjs experiments/pattern-garden/test.js experiments/nows/test.js experiments/lake/test.js experiments/atlas/test.js
 ```
 
-The runnable suite has 40 tests covering model logic and selected simulated DOM interactions. Live browser smoke checks are documented in individual experiment READMEs; these are not a certification of all devices or browsers.
+The runnable suite has 49 tests covering model logic and selected simulated DOM interactions. Live browser smoke checks are documented in individual experiment READMEs; these are not a certification of all devices or browsers.
 
 ## Laboratory principles
 
