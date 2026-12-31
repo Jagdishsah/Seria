@@ -10,3 +10,5 @@ A visitor can edit either the candidate source or the observed result, reconstru
 node --test experiments/pasts/test.js
 ```
 Seven tests include exhaustive enumeration of all 65,536 possible sources and all 65,536 observations, ring closure, single-bit unreachable perturbations, inverse verification over 65,536 selected pairs in both directions, a multi-step rewind and simulated UI interaction. All geometry is CSS; no external runtime assets.
+
+Published browser smoke check (31 December 2026): the homepage link and return navigation worked; selecting a different possible predecessor and advancing produced the identical observed row; a one-cell observation edit withheld all ancestors, and restoring it returned four; two forward and two backward steps restored the same pair exactly. Desktop Chrome rendered without horizontal overflow or app console errors. Hosted HTML, CSS, and both scripts matched the tested files byte-for-byte. Narrow-screen layout is responsive in CSS but a mobile-browser check was not performed.
