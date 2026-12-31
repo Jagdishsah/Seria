@@ -23,4 +23,4 @@ From the repo root:
 
 `node --test experiments/midnight/test.js`
 
-Seven tests verify the exact UTC/local boundary labels, continuity across 482 pairs, skipped-minute absence, all 482 displayed offsets/labels against Node’s Intl IANA timezone formatter, invalid inputs and simulated DOM controls. Python zoneinfo also independently confirmed both boundary instants. Live browser verification is separate.
+Seven tests verify the exact UTC/local boundary labels, continuity across 482 pairs, skipped-minute absence, all 482 displayed offsets/labels against Node’s Intl IANA timezone formatter, invalid inputs and simulated DOM controls. Python zoneinfo also independently confirmed both boundary instants. Live desktop Chrome verified the 1986 and 2027 boundary buttons, preset switch, keyboard Left on the slider, rendered skipped/selected labels, and navigation to and from the lab homepage. All 56 repository tests passed. Narrow-screen and offline browser runs were not completed.
