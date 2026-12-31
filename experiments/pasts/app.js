@@ -21,9 +21,15 @@
       parent.append(el);
     });
   }
+  function describeObservation(){
+    const provenance=witness===null?'Today was edited directly.':'Today was generated from '+hex(witness)+'.';
+    const compatibility=M.forward(seed)===observed?'The editable yesterday row produces the current observation.':'The editable yesterday row would produce a different result; advance it to change today.';
+    $('witness').textContent=provenance+' '+compatibility+' The solver uses only today.';
+  }
   function drawSeed(){
     showCells($('seed'),seed,i=>{seed=M.flip(seed,i);drawSeed();});
     $('seed-code').textContent=hex(seed);
+    describeObservation();
   }
   function drawObservation(){
     showCells($('today'),observed,i=>{observed=M.flip(observed,i);witness=null;drawObservation();});
@@ -37,10 +43,10 @@
       const cells=document.createElement('span');cells.className='cells';showCells(cells,row);
       const detail=document.createElement('small');detail.textContent='Use this as yesterday ↗';
       btn.append(title,cells,detail);
-      btn.addEventListener('click',()=>{seed=row;drawSeed();$('witness').textContent='Selected '+hex(row)+' as a possible past. Advance it to verify the identical result.';$('advance').focus();});
+      btn.addEventListener('click',()=>{seed=row;drawSeed();$('advance').focus();});
       $('branches').append(btn);
     });
-    $('witness').textContent=witness===null?'Observation edited: no source row has been recorded by the exhibit.':'The source row remains in the editor for checking. The four candidates were reconstructed only from today, not from the editor.';
+    describeObservation();
   }
   function drawPair(){
     showCells($('previous-pair'),pair[0]);showCells($('current-pair'),pair[1]);
