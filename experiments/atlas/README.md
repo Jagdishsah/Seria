@@ -21,4 +21,4 @@ Open index.html in a modern browser or use the published laboratory link. It is 
 
 From repo root: `node --test experiments/atlas/test.js`.
 
-Nine tests cover equatorial scale, exact 60° Mercator scale, preservation invariants, numerical derivatives, spherical distances, closed finite paths, equal-area polygon convergence, invalid inputs and simulated control interactions. Actual browser verification is reported separately.
+Nine tests cover equatorial scale, exact 60° Mercator scale, preservation invariants, numerical derivatives, spherical distances, closed finite paths, equal-area polygon convergence, invalid inputs and simulated control interactions. The published GitHub Pages experiment was checked in desktop Chrome: all three projections, 75° preset, keyboard Home on the latitude slider, return to the 60° Mercator default, rendered diagram, changing numeric and accessible descriptions, and navigation to/from the laboratory homepage. All 49 repository tests pass. Narrow-screen browser and actual offline runs were not completed.
