@@ -30,3 +30,5 @@ The model is illustrative, not a real traffic simulation. There are no queues, t
 `node --test experiments/road/test.js`
 
 Ten automated tests: model reference states; all 3,321 feasible open allocations checked for conservation and cost identity; legal transfers and closure; exact coordinated minimum; 80 greedy steps from balanced flow; equilibrium vs minimum; two simulated DOM interaction tests. The test file uses Node's built-in facilities only. Browser deployment verification is separate from the simulated DOM checks.
+
+Live GitHub Pages desktop Chrome smoke check, January 1, 2027: opened shortcut (40-minute unused route; 65-minute mean), ran eight ten-move batches to the 80-minute equilibrium, applied coordinated minimum (64.6875), closed the shortcut (2,000 + 2,000, 65), reset, and returned to the gallery. Screenshot inspection showed the desktop map, allocation table, and controls. Published HTML, scripts, CSS and gallery matched the committed files. A physical mobile browser and offline device were not independently exercised.
