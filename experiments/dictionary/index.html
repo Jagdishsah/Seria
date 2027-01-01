@@ -9,6 +9,7 @@
 <div class="sectionhead"><span class="eyebrow" id="mode">01 / CALIBRATE</span><button id="fresh">New dictionary</button></div>
 <h2 id="tableTitle">The table of stones</h2>
 <p id="tableHelp">Choose stones to show both observers. Write down what each calls the same object.</p>
+<p id="tableFeedback" class="table-feedback" aria-hidden="true"></p>
 <div id="stones" class="stones" role="group" aria-label="Sixteen specimens"></div>
 <p class="small" id="legend">Solid outlines are visible shapes; dots represent pulses. All objects are uniquely defined by their pair of features.</p>
 </div><div class="panel"><span class="eyebrow">02 / THE INTERPRETER'S DESK</span>
@@ -17,7 +18,7 @@
 <div id="calibrate"><h3>Collected observations</h3><div id="samples" class="ledger"><p class="small">The notebook is empty.</p></div><button id="begin" class="primary">Begin a blind trial</button></div>
 <div id="trial" hidden><h3>An absent stone</h3><p class="small">Ask either observer for a word. Ask both if you need to. Then choose a stone from the table, or acknowledge the ambiguity.</p>
 <div class="clues"><div><small>Lumen</small><strong id="word0">—</strong><button id="ask0">Ask Lumen</button></div><div><small>Echo</small><strong id="word1">—</strong><button id="ask1">Ask Echo</button></div></div>
-<p class="metricline"><strong id="possible">16</strong> compatible stones</p><p id="trialNote" class="small">Nothing has been said yet.</p>
+<p class="metricline"><strong id="possible">16</strong> <span id="possibleLabel">compatible stones</span></p><p id="trialNote" class="small">Nothing has been said yet.</p>
 <button id="abstain">I cannot know / reveal</button><button id="return" hidden class="primary">Return to shared table</button></div>
 <details><summary>Inspect possible word meanings</summary><p class="small">Every meaning listed is compatible with all observations so far. This notebook never reveals the secret key directly.</p><div id="meaning"></div></details>
 </div></section>

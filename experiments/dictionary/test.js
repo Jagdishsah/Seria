@@ -61,7 +61,7 @@ test("interface learns, requests separate clues, reveals without altering notebo
  for(const i of [0,5,10])A.stones[i].click();assert.equal(g("count").textContent,"1");assert.equal(g("observed").textContent,"3");
  A.stones[0].click();assert.equal(g("observed").textContent,"3");
  g("begin").click();assert.equal(g("possible").textContent,"16");g("ask0").click();assert.equal(g("possible").textContent,"4");
- g("ask1").click();assert.equal(g("possible").textContent,"1");const target=A.stones.find(b=>b.className.includes("compatible"));target.click();
+ g("ask1").click();assert.equal(g("possible").textContent,"1");assert.equal(g("possibleLabel").textContent,"compatible stone");assert.match(g("tableFeedback").textContent,/1 compatible/);const target=A.stones.find(b=>b.className.includes("compatible"));target.click();
  assert.match(g("status").textContent,/Correct.*uniquely identified/);assert.ok(target.className.includes("revealed"));g("return").click();
  assert.equal(g("observed").textContent,"3");g("fresh").click();assert.equal(g("observed").textContent,"3");A.approve();g("fresh").click();assert.equal(g("count").textContent,"576");
 });

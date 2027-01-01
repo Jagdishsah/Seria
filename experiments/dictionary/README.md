@@ -18,3 +18,5 @@ The toy model has perfect sensors, fixed one-to-one lexicons and a complete cros
 `node --test experiments/dictionary/test.js`
 
 Nine automated tests cover the 24 mappings, deterministic world, exact possibility counts, repeated observations, complete and incomplete evidence, inconsistent observations, and all 576 dictionary pairs in a fixed single-specimen example, plus an integrated simulated DOM workflow. Browser interaction is checked separately.
+
+Live GitHub Pages desktop Chrome, January 1: untrained blind trial with 16 compatible stones and an abstention; returned to table without adding an example. Three diagonal observations reduced 576 to 36, 4, and 1 dictionary pairs; first clue reduced 16 possible stones to four and the second to one. Correct reveal, notebook meanings, and return to gallery verified; screenshot inspection showed desktop table and desk. Subsequent interface refinement adds table-local visible status and phase focus, verified by the automated suite. Physical mobile and offline-device checks not performed.
