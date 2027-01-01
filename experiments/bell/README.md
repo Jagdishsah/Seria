@@ -15,3 +15,5 @@ Open index.html directly in a modern browser: the app has no external dependenci
 
 ## Verification
 Run `node --test experiments/bell/test.js` from the root. Eight tests verify the exact observation counts, ordered observational equivalence, potential-outcome consistency, exact model effects and monotonicity, immutability, exhaustive completion bounds and invalid inputs. A real browser visual check is not covered by these tests.
+
+Live desktop Chrome smoke check: original archive visible; an unsupported directional inference and the underdetermination answer both give appropriate feedback; all three worlds begin 8/16 lit; force-silent gives 2/8/10 lit out of 16 and force-rung gives 14/8/6. The keyboard night selector updated to night 5 and the table preserved the observed outcome while differing on unobserved predictions. The bounds disclosure showed all 65,536 completions, reset returned keyboard focus to the first answer and restored the original mode, and the gallery return link included Experiment 013. Deployed HTML, JavaScript and CSS matched the committed files. No physical mobile or disconnected-browser test was performed.
