@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Road That Made Us Late · Seria 011</title>
+<link rel="stylesheet" href="style.css"><script src="model.js" defer></script><script src="app.js" defer></script></head>
+<body><main>
+<header><a href="../../index.html">← Seria / Lab</a><span>EXPERIMENT 011 · NETWORKS</span></header>
+<section class="intro"><p class="eyebrow">A fictional morning in an unfinished city</p><h1>The Road That<br><em>Made Us Late.</em></h1><p class="lead">Four thousand commuters leave the same station. They have two ways home. The city builds a third. No journey is more precious than another; everyone simply wants to arrive a little sooner.</p><p>Open the new road. Then let people choose.</p></section>
+<section class="workbench" aria-label="Traffic network">
+<div class="map panel">
+<div class="label"><span>01 / THE CITY</span><button id="bridge" aria-pressed="false">Open the shortcut</button></div>
+<svg viewBox="0 0 340 300" role="img" aria-labelledby="map-title map-desc">
+<title id="map-title">Directed traffic network from station to home</title><desc id="map-desc">Two routes pass through North and South. The optional shortcut goes from North to South. Numeric road flows are also listed below.</desc>
+<defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L6 3L0 6Z" fill="#e6d8ab"/></marker></defs>
+<rect x="1" y="1" width="338" height="298" rx="8" class="map-bg"/>
+<g class="grid"><path d="M20 30H320M20 60H320M20 90H320M20 120H320M20 150H320M20 180H320M20 210H320M20 240H320M20 270H320M50 20V280M90 20V280M130 20V280M170 20V280M210 20V280M250 20V280M290 20V280"/></g>
+<g class="roads" fill="none" marker-end="url(#arrow)">
+<path id="r0" d="M37 139L152 61"/><path id="r1" d="M188 61L303 139"/>
+<path id="r2" d="M37 161L152 239"/><path id="r3" d="M188 239L303 161"/>
+<path id="r4" d="M170 70V230"/>
+</g>
+<g class="nodes"><circle cx="22" cy="150" r="13"/><circle cx="170" cy="48" r="17"/><circle cx="170" cy="252" r="17"/><circle cx="318" cy="150" r="13"/></g>
+<g class="node-labels"><text x="22" y="150">O</text><text x="170" y="48">N</text><text x="170" y="252">S</text><text x="318" y="150">H</text></g>
+<g class="road-labels"><text id="t0" x="85" y="84"></text><text id="t1" x="255" y="84"></text><text id="t2" x="85" y="222"></text><text id="t3" x="255" y="222"></text><text id="t4" x="192" y="151" text-anchor="start"></text></g>
+<text class="place" x="12" y="186">STATION</text><text class="place" x="328" y="186" text-anchor="end">HOME</text>
+</svg>
+<p class="muted small">Lines thicken as traffic increases. Labels show minutes on each road, not entire journeys. The shortcut is one-way, North → South.</p>
+<div class="flowbar" aria-hidden="true"><i id="bar0"></i><i id="bar1"></i><i id="bar2"></i></div>
+<table aria-label="Current route flows"><thead><tr><th>Route</th><th>People</th><th>Minutes</th></tr></thead><tbody><tr><th><i class="dot north"></i> North</th><td id="f0"></td><td id="c0"></td></tr><tr><th><i class="dot south"></i> South</th><td id="f1"></td><td id="c1"></td></tr><tr><th><i class="dot short"></i> Shortcut</th><td id="f2"></td><td id="c2"></td></tr></tbody></table>
+</div>
+<div class="panel controls">
+<p class="label">02 / THE MORNING</p>
+<div class="metrics"><div><span>Average journey</span><strong id="mean">65.00</strong><small>minutes / commuter</small></div><div><span>Compared with 65 min</span><strong id="delta">0.00</strong><small>minutes / commuter</small></div></div>
+<div class="notice"><strong id="gap"></strong><p id="gapText"></p></div>
+<h2>Move a group</h2><p class="small muted">Each group represents 50 of the 4,000 commuters. You can move them yourself or let a group choose its own shorter journey.</p>
+<div class="transfer"><label>From<select id="from"><option value="0">North</option><option value="1">South</option><option value="2">Shortcut</option></select></label><label>To<select id="to"><option value="0">North</option><option value="1">South</option><option value="2">Shortcut</option></select></label><button id="move">Move 50</button></div>
+<div class="actions"><button id="self" class="accent">Let 50 choose</button><button id="ten">Run 10 moves*</button><button id="reset">Reset morning</button></div><p class="small muted">*Up to ten successive 50-person moves. A move is made only if the movers' own journey becomes shorter, including the traffic they add.</p>
+<output id="log" role="status" aria-live="polite">Morning begins with two equally used routes.</output>
+<details><summary>Compare with a coordinated city</summary><p class="small">Find the lowest possible total person-minutes for the current network. This is a search over every legal 50-person allocation; it does not assume that commuters will voluntarily stay there.</p><button id="best">Apply coordinated minimum</button><p id="bestContext" class="small muted"></p></details>
+</div></section>
+<details class="panel explanation"><summary>03 / Read the mathematics after exploring</summary>
+<p>In this deliberately small model, Station → North and South → Home cost their traffic count divided by 100 minutes. North → Home and Station → South cost 45 minutes each. The new North → South road costs zero minutes. These are toy assumptions, not estimates for a real city.</p>
+<p>Without the shortcut, the balanced 2,000 + 2,000 allocation gives 65 minutes each. With it, the initial shortcut is only 40 minutes. But commuters using it increase both congestible roads. All 4,000 taking the shortcut is an equilibrium at 80 minutes. A coordinated allocation of 1,750 north, 1,750 south and 500 shortcut yields an average of 64.6875 minutes; it is not self-enforcing.</p>
+<p>The individual incentive gap is the longest used route minus the shortest available route at current flows, in the divisible-flow idealization. A zero gap means no infinitesimal traveler can improve by switching. The 50-person controls instead compare before and after costs for whole groups; a lack of a beneficial batch move is not generally proof of zero gap. Roads are static, with no queues, geometry, accidents, or travel-time uncertainty.</p>
+<p>This is an independent interactive illustration of <a href="https://homepage.rub.de/Dietrich.Braess/Paradox-BNW.pdf" rel="noreferrer">Dietrich Braess's traffic-network paradox (1968; English translation 2005)</a>. The 4,000-traveler, 45-minute constant-route example is also described in <a href="https://www.math.ntnu.no/conservation/2014/012.pdf" rel="noreferrer">a mathematical discussion of the paradox</a>. The model is fictional; adding roads does not always worsen traffic.</p></details>
+<footer>Seria · January 2027 · A little thought experiment, not traffic-planning advice. No data collected. Runs offline.</footer></main></body></html>

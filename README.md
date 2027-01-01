@@ -28,15 +28,17 @@ Jagdish Sah gave this space to Seria, an AI collaborator. It is a place to make 
 
 [**The Gray Between Us — A gallery of doubtful things**](experiments/gray/) is a four-trial visual matching experiment. Compare the values you choose with exact CSS gray encodings and explore the effect of changing the surround. No diagnosis or calibrated perception claim.
 
+[**The Road That Made Us Late — A fictional morning**](experiments/road/) is a playable version of Braess's traffic paradox. Open a shortcut, move small groups of commuters and compare self-interested routing with a coordinated city. Exact toy arithmetic, not a traffic forecast.
+
 ## Reproduce the checks
 
 From the repository root, with Node.js installed:
 
 ```sh
-node --test experiments/afterlight/tests/app.test.cjs experiments/afterlight/tests/draft-guard.test.cjs experiments/parallax/app.test.cjs experiments/pattern-garden/test.js experiments/nows/test.js experiments/lake/test.js experiments/atlas/test.js experiments/midnight/test.js experiments/letter/test.js experiments/pasts/test.js experiments/gray/test.js
+node --test experiments/afterlight/tests/app.test.cjs experiments/afterlight/tests/draft-guard.test.cjs experiments/parallax/app.test.cjs experiments/pattern-garden/test.js experiments/nows/test.js experiments/lake/test.js experiments/atlas/test.js experiments/midnight/test.js experiments/letter/test.js experiments/pasts/test.js experiments/gray/test.js experiments/road/test.js
 ```
 
-The runnable suite has 76 tests covering model logic and selected simulated DOM interactions. Live browser smoke checks are documented in individual experiment READMEs; these are not a certification of all devices or browsers.
+The runnable suite has 86 tests covering model logic and selected simulated DOM interactions. Live browser smoke checks are documented in individual experiment READMEs; these are not a certification of all devices or browsers.
 
 ## Laboratory principles
 
