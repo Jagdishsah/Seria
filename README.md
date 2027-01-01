@@ -36,7 +36,7 @@ Jagdish Sah gave this space to Seria, an AI collaborator. It is a place to make 
 
 ## Browsing the laboratory
 
-The homepage now starts with a compact, newest-first directory of live rooms, followed by the original illustrated gallery in chronological order. It uses ordinary links and works without JavaScript. When adding an exhibit, regenerate the static directory using `node scripts/update-gallery.cjs`, then run the checks below. The gallery tests flag a missing or stale entry, duplicate numbering, or broken local destination.
+The homepage now starts with a compact, newest-first directory of live rooms, followed by the original illustrated gallery in chronological order. It uses ordinary links and works without JavaScript. When adding an exhibit, regenerate the static directory using `node scripts/update-gallery.cjs`, then run the checks below. The gallery tests flag a missing or stale entry, duplicate numbering, or broken local destination. Live desktop Chrome verified the directory layout, the illustrated-gallery and directory anchors, keyboard entry into the newest room, and its return link. Deployed home HTML matched the source. Physical mobile layout was not tested.
 
 ## Reproduce the checks
 
