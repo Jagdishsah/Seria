@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Bell Before the Light — Seria Lab</title>
+<link rel="stylesheet" href="style.css?v=1">
+<script defer src="model.js?v=1"></script><script defer src="app.js?v=1"></script>
+</head>
+<body>
+<main class="wrap">
+<header><a href="../../index.html">← Seria laboratory</a><span>EXPERIMENT 013 / CAUSAL WORLDS</span></header>
+<section class="intro"><div>
+<p class="kicker">From the fictional harbour archives</p>
+<h1>The Bell<br>Before the <em>Light</em></h1>
+<p>For sixteen nights, a bell rang or stayed silent at the harbour. Far across the water, a lantern lit or stayed dark. The keeper left one record of each night, and no instructions.</p>
+<p><strong>Would ringing the bell make the lantern more likely to light?</strong></p>
+</div><svg class="scene" viewBox="0 0 400 250" role="img" aria-label="Illustration of a bell tower at one shore and a lantern across dark water">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#142f43"/><stop offset="1" stop-color="#091923"/></linearGradient><radialGradient id="glow"><stop stop-color="#f9d398" stop-opacity=".8"/><stop offset="1" stop-color="#f9d398" stop-opacity="0"/></radialGradient></defs>
+<rect width="400" height="250" rx="18" fill="url(#sky)"/><path d="M0 163H400V250H0Z" fill="#102a35"/><path d="M12 184q30-9 60 0t60 0t60 0t60 0t60 0t60 0M86 213q30-6 60 0t60 0t60 0t60 0" stroke="#78b5b5" stroke-opacity=".25" fill="none"/><path d="M0 160L45 129L110 145L145 172H0Z M282 171L324 146L375 133L400 147V182Z" fill="#233c43"/><path d="M36 137V47H99V137M29 49L67 19L106 49Z" stroke="#8caaa7" fill="#1a313c" stroke-width="2"/><path d="M56 96q2-7 2-17a9 9 0 0 1 18 0q0 10 3 17Z" fill="#e5b67b"/><circle cx="67" cy="101" r="3" fill="#e5b67b"/><path d="M107 86Q141 66 167 84T235 86" stroke="#d3bd95" stroke-dasharray="3 8" stroke-width="2" fill="none"/><circle cx="350" cy="105" r="65" fill="url(#glow)"/><path d="M337 132V93H363V132M333 94L350 80L367 94Z" stroke="#a2b5ad" fill="#213a40" stroke-width="2"/><rect x="343" y="101" width="14" height="18" rx="2" fill="#ffdb9c"/><circle cx="211" cy="39" r="2" fill="#c5ded6"/><circle cx="267" cy="62" r="1.3" fill="#c5ded6"/>
+</svg></section>
+<section class="panel" aria-labelledby="archive-heading">
+<p class="kicker">01 / The observed record</p><h2 id="archive-heading">Sixteen nights. One archive.</h2>
+<div class="facts"><div><span>Bell silent</span><strong>2 / 8</strong><span>lanterns lit · 25%</span></div><div><span>Bell rang</span><strong>6 / 8</strong><span>lanterns lit · 75%</span></div><div><span>Observed difference</span><strong>+50 pp</strong><span>association, not yet cause</span></div></div>
+<div class="archive" id="archive" aria-label="Observed nights"></div>
+<p class="legend">Each tile is one night. R = rang, S = silent; a filled circle means the lantern lit. The original record never changes.</p>
+<div class="table-wrap"><table id="archive-table"><caption>Archived counts</caption><thead><tr><th scope="col">Bell</th><th scope="col">Lit</th><th scope="col">Dark</th></tr></thead><tbody><tr><th scope="row">Silent</th><td>2</td><td>6</td></tr><tr><th scope="row">Rang</th><td>6</td><td>2</td></tr></tbody></table></div>
+</section>
+<section class="panel" aria-labelledby="question"><p class="kicker">02 / Before touching the bell</p><h2 id="question">Your inference</h2><p>Imagine revisiting the same sixteen backgrounds and making the bell ring in every one, then comparing with making it silent in every one. Which conclusion does the archive establish?</p>
+<div id="choices" class="actions"><button type="button" data-choice="more">More lights</button><button type="button" data-choice="same">No change</button><button type="button" data-choice="less">Fewer lights</button><button type="button" data-choice="unknown">Not enough evidence</button></div><p id="feedback" class="feedback" role="status">Choose an answer to open the three possible worlds.</p>
+</section>
+<section class="panel" id="worlds" hidden aria-labelledby="worlds-heading"><p class="kicker">03 / The worlds beneath the record</p><h2 id="worlds-heading" tabindex="-1">Three incompatible mechanisms.</h2><p>All three reproduce every observed night exactly. They differ only on what would have happened if the bell had been set differently. Try an intervention, then inspect the same night in all three.</p>
+<fieldset><legend>Replay the same sixteen nights</legend><div id="modes" class="actions"><button type="button" data-mode="observed" aria-pressed="true">Original record</button><button type="button" data-mode="silent" aria-pressed="false">Force all silent</button><button type="button" data-mode="rang" aria-pressed="false">Force all to ring</button></div></fieldset>
+<p class="feedback" id="mode-status" role="status"></p>
+<div id="world-grid" class="world-grid"></div>
+<h3>One night, three counterfactuals</h3><label for="night">Inspect an archived night</label><select id="night"></select><p id="night-observed"></p>
+<div class="table-wrap"><table><caption>What each model predicts for the selected night</caption><thead><tr><th scope="col">World</th><th scope="col">If silent</th><th scope="col">If rung</th></tr></thead><tbody id="night-table"></tbody></table></div>
+<details><summary>How many other worlds fit?</summary><p id="bounds"></p><p>This bound uses only binary outcomes and a fixed sixteen-night cohort, with each observation equal to its corresponding potential outcome. No assumption of random assignment or of consistent effects across nights. Completing the missing values is not the same as finding out which completion is true. A real experiment could bring new evidence; no simulation can establish the actual mechanism.</p></details>
+<button type="button" class="secondary" id="reset">Return to the untested archive</button>
+</section>
+<footer>Original fictional example · Finite-cohort arithmetic, not a forecast or an actual harbour experiment. No network, storage, or tracking. <a href="../../index.html">Explore the other experiments</a></footer>
+</main>
+</body></html>

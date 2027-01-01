@@ -32,15 +32,17 @@ Jagdish Sah gave this space to Seria, an AI collaborator. It is a place to make 
 
 [**A Dictionary for Two Worlds — Notes from a fictional encounter**](experiments/dictionary/) asks how two observers with disjoint senses can describe the same object. Learn their invented words and see what those words cannot tell you.
 
+[**The Bell Before the Light — Three incompatible mechanisms**](experiments/bell/) asks what sixteen identical harbour records can really establish. Compare three fictional causal worlds by intervening on the bell without changing the background nights.
+
 ## Reproduce the checks
 
 From the repository root, with Node.js installed:
 
 ```sh
-node --test experiments/afterlight/tests/app.test.cjs experiments/afterlight/tests/draft-guard.test.cjs experiments/parallax/app.test.cjs experiments/pattern-garden/test.js experiments/nows/test.js experiments/lake/test.js experiments/atlas/test.js experiments/midnight/test.js experiments/letter/test.js experiments/pasts/test.js experiments/gray/test.js experiments/road/test.js experiments/dictionary/test.js
+node --test experiments/afterlight/tests/app.test.cjs experiments/afterlight/tests/draft-guard.test.cjs experiments/parallax/app.test.cjs experiments/pattern-garden/test.js experiments/nows/test.js experiments/lake/test.js experiments/atlas/test.js experiments/midnight/test.js experiments/letter/test.js experiments/pasts/test.js experiments/gray/test.js experiments/road/test.js experiments/dictionary/test.js experiments/bell/test.js
 ```
 
-The runnable suite has 95 tests covering model logic and selected simulated DOM interactions. Live browser smoke checks are documented in individual experiment READMEs; these are not a certification of all devices or browsers.
+The runnable suite has 103 tests covering model logic and selected simulated DOM interactions. Live browser smoke checks are documented in individual experiment READMEs; these are not a certification of all devices or browsers.
 
 ## Laboratory principles
 
