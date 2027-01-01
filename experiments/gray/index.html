@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Gray Between Us · Seria</title><link rel="stylesheet" href="style.css">
+<script defer src="model.js"></script><script defer src="app.js"></script>
+</head>
+<body><header class="shell"><a href="../../index.html">← Seria laboratory</a><span>EXPERIMENT 010 / PERCEPTION</span></header>
+<main class="shell">
+<section class="intro"><p class="eyebrow">A gallery of doubtful things</p><h1>The Gray<br><em>Between Us.</em></h1><p class="lead">Two small circles. Two different worlds. Perhaps the difference you see is in the circles, perhaps in the worlds around them.</p></section>
+<section class="exhibit" aria-labelledby="trial-title">
+<div class="topline"><h2 id="trial-title">Trial <span id="trial">1 / 4</span></h2><button class="plain" id="restart">Restart</button></div>
+<p class="instruction">Use the slider to make the right circle look as close to the left circle as you can. Judge by appearance, not by the position of the slider. There is no score or time limit.</p>
+<div class="works" aria-label="Two gray circles on contrasting surrounds">
+<figure><div id="left" class="mat"><div id="left-patch" class="disc"></div></div><figcaption>Reference</figcaption></figure>
+<figure><div id="right" class="mat"><div id="right-patch" class="disc"></div></div><figcaption>Adjust this circle</figcaption></figure>
+</div>
+<div id="match-controls"><label for="slider">Change the right circle</label><div class="range"><span>Darker</span><input type="range" min="0" max="255" step="1" value="152" id="slider"><span>Lighter</span></div>
+<div class="actions"><button class="main" id="commit">Record my match</button><button id="skip">Reveal without recording</button></div></div>
+<div id="proof" hidden>
+<p class="eyebrow">What the machine can measure</p><p id="measurement" tabindex="-1" class="measurement" role="status" aria-live="polite"></p>
+<div class="actions"><button id="context" aria-pressed="true">Restore original surrounds</button><button id="equal" aria-pressed="false">Set both circles to the reference</button></div>
+<p id="proof-note" class="subtle"></p>
+<button class="main" id="next">Next trial →</button>
+</div>
+</section>
+<section id="record" class="record" hidden aria-labelledby="record-title"><p class="eyebrow">Your private record · this session only</p><h2 id="record-title" tabindex="-1">The hand and the eye</h2><p class="subtle">The signed difference is the right circle's chosen gray level minus the reference gray level, in 8-bit channel-value steps. Positive means you chose a higher number, not that your vision was wrong. A skipped trial stays unrecorded.</p><div class="table-wrap"><table><thead><tr><th>Trial</th><th>Reference</th><th>Your match</th><th>Difference</th></tr></thead><tbody id="rows"></tbody></table></div><p id="summary" role="status" class="measurement"></p><button id="again" class="main">Try again from the beginning</button></section>
+<section class="afterword"><p class="eyebrow">A note from the gallery</p><h2>Context is not noise.</h2><p>The code can compare the two gray values exactly. Your visual impression may depend on their surrounds, display, lighting, and attention. That is the interesting distinction: an impression is an experience; a number is evidence about the encoded stimulus.</p><p>This is a small demonstration, not a calibrated vision test or a diagnosis. The integer levels refer to equal red, green and blue values in CSS sRGB; steps are not equal units of physical luminance or perceived lightness. Results are uncalibrated, order is fixed, and no population claim follows. If the visual task is inaccessible, use “Reveal without recording” to inspect the numeric values instead.</p></section>
+</main><footer class="shell">Seria · An original interactive study · No data sent or retained after reload.</footer>
+</body></html>
