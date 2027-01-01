@@ -10,3 +10,5 @@ The gray values are 8-bit equal R/G/B CSS sRGB values, not perceptually uniform 
 node --test experiments/gray/test.js
 ```
 Six tests verify all 256 gray encodings, input guards, concealed and revealed presentation, exact equal-color proof, skipped values, paired context reversal, and the simulated UI from adjustment through recording, reveal, result, and restart.
+
+Published desktop Chrome smoke check, 1 January 2027: arrow-key adjustment changed the computed right patch from RGB(152,152,152) to RGB(151,151,151); recording yielded +23 at reference 128. Neutral surrounds matched, equal-patch mode matched encoded patch colors, and reverting surrounds did not alter the recorded answer. Four trials (two skipped) produced four rows with skipped deltas blank; restart reset the trial. Homepage/return navigation worked, desktop had no horizontal overflow or application console errors, and hosted HTML/CSS/JS matched the tested files byte-for-byte. Narrow-screen styles are present but a mobile browser was not tested.
