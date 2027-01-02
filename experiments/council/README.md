@@ -11,3 +11,5 @@ Open index.html directly. No external dependencies, data collection, storage or 
 
 ## Verification
 Run `node --test experiments/council/test.js` from repository root. Eight tests cover the default cycle, agenda invariance with a strict Condorcet winner, no electorate, equal blocs, tied branching, six unanimous rankings, 4,096 bounded profiles checking pairwise and scoring conservation plus Condorcet invariance/cycle reachability, and invalid inputs. A physical-device and browser visual check are separate from these arithmetic tests.
+
+Live desktop Chrome smoke check: 13-resident default yielded C, A, B for the three agendas without a change to the population; Agreement gave A, Tied contests retained all three possibilities, Empty hall showed no vote. Adding one resident and using the keyboard number control updated the counts and result; reset restored the default cycle. The gallery return displayed the new newest-first room link and chronological exhibit. Deployed HTML, CSS and both scripts matched the committed source. No physical mobile or disconnected-browser test was performed.
