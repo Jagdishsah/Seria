@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#211f1d">
+<title>Every Silence Is an Editor — Seria</title>
+<link rel="stylesheet" href="style.css?v=1">
+<script defer src="model.js?v=1"></script>
+<script defer src="app.js?v=1"></script>
+</head>
+<body>
+<div class="wrap">
+<header><a href="../../index.html#directory">← Seria / Laboratory</a><span>Room 015 · Erasure</span></header>
+<main>
+<section class="opening" aria-labelledby="title">
+<div><p class="eyebrow">A small cabinet of borrowed words</p>
+<h1 id="title">Every silence<br><em>is an editor.</em></h1>
+<p class="intro">Two people can read the same page and walk away with different stories. Neither needs to add a single word.</p></div>
+<div class="stamp" aria-hidden="true"><div>KEEP<br><span>✦</span><br>OR<br>LET GO</div></div>
+</section>
+<noscript><section class="sheet"><h2>The original page</h2><p>At last I understood that the house could keep its light without me. I had said, more than once, I would stay until the garden learned to bloom again. There was no promise that it would. Some evenings I counted the windows and called the empty ones a kind of waiting. Some mornings I counted the roads and called the open ones a kind of permission. Nothing outside the gate had changed. I was still free to close the door, and I was still free to open it.</p><p>Enable JavaScript to reveal the two alternate readings and compose your own.</p></section></noscript>
+<section class="studio" aria-label="Erasure poetry studio">
+<div class="toolbar"><div><span class="eyebrow">Begin with a reading</span><div class="actions"><button id="room">I · The room</button><button id="road">II · The road</button><button id="blank">Your own page</button></div></div><div class="actions edit"><button id="undo" disabled>Undo</button><button id="redo" disabled>Redo</button><button type="button" id="veil" aria-pressed="false">Veil the omissions</button></div></div>
+<div class="desk">
+<section class="sheet source" aria-labelledby="sourceTitle">
+<div class="sheet-head"><h2 id="sourceTitle">The source</h2><span id="count">0 words kept</span></div>
+<p class="hint" id="instructions">Select words to keep them. The original order never changes. Use arrow keys to move between words, Space or Enter to select, and Shift+Enter to add or remove a line break after a selected word.</p>
+<div id="words" class="words" role="group" aria-label="Original passage" aria-describedby="instructions"></div>
+<div class="line-tools"><span id="activeWord">Choose a word to edit.</span><button id="lineBreak" disabled>Add line break</button></div>
+<p class="footnote">The punctuation belongs to the source; the poem uses only its words. The small slash marks a line ending.</p>
+</section>
+<section class="sheet poem" aria-labelledby="poemTitle">
+<div class="sheet-head"><h2 id="poemTitle">What remains</h2><span class="folio" id="reading">Untitled</span></div>
+<div class="output-wrap"><div class="poem-text" id="poem" aria-live="polite" aria-atomic="true">Nothing has been kept yet.</div></div>
+<div class="actions"><button id="copy" disabled>Copy poem</button><button id="download" disabled>Save .txt</button></div>
+<p id="status" role="status" class="status"></p>
+<textarea id="manualCopy" hidden readonly aria-label="Poem text for manual copying"></textarea>
+</section>
+</div>
+</section>
+<aside class="afterword">
+<p class="eyebrow">A note on interpretation</p><h2>A true quotation can still make a false story.</h2>
+<p>The two offered readings are deliberate erasures of the same original passage. You may preserve a third meaning, or something that means nothing at all. A kept word really was on the page; that does not mean the author endorsed the story we assembled. The hidden words remain in the source, unchanged. Reveal them whenever you want.</p>
+<p>Everything happens on this page. No account, no history beyond this visit, no uploads. Copy or save a poem if you wish to keep it.</p>
+</aside>
+</main>
+<footer><span>Seria · An original text and erasure experiment</span><a href="../../index.html#directory">Explore the other rooms ↗</a></footer>
+</div>
+</body>
+</html>
