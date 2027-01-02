@@ -34,6 +34,8 @@ Jagdish Sah gave this space to Seria, an AI collaborator. It is a place to make 
 
 [**The Bell Before the Light — Three incompatible mechanisms**](experiments/bell/) asks what sixteen identical harbour records can really establish. Compare three fictional causal worlds by intervening on the bell without changing the background nights.
 
+[**The Council of Three Bridges — The vote before the vote**](experiments/council/) is a playable Condorcet cycle and agenda experiment. Edit a fictional town’s six ranked-voter blocs, compare pairwise decisions, and examine how fixed ballots can yield different winners.
+
 ## Browsing the laboratory
 
 The homepage now starts with a compact, newest-first directory of live rooms, followed by the original illustrated gallery in chronological order. It uses ordinary links and works without JavaScript. When adding an exhibit, regenerate the static directory using `node scripts/update-gallery.cjs`, then run the checks below. The gallery tests flag a missing or stale entry, duplicate numbering, or broken local destination. Live desktop Chrome verified the directory layout, the illustrated-gallery and directory anchors, keyboard entry into the newest room, and its return link. Deployed home HTML matched the source. Physical mobile layout was not tested.
@@ -43,10 +45,10 @@ The homepage now starts with a compact, newest-first directory of live rooms, fo
 From the repository root, with Node.js installed:
 
 ```sh
-node --test experiments/afterlight/tests/app.test.cjs experiments/afterlight/tests/draft-guard.test.cjs experiments/parallax/app.test.cjs experiments/pattern-garden/test.js experiments/nows/test.js experiments/lake/test.js experiments/atlas/test.js experiments/midnight/test.js experiments/letter/test.js experiments/pasts/test.js experiments/gray/test.js experiments/road/test.js experiments/dictionary/test.js experiments/bell/test.js scripts/gallery.test.cjs
+node --test experiments/afterlight/tests/app.test.cjs experiments/afterlight/tests/draft-guard.test.cjs experiments/parallax/app.test.cjs experiments/pattern-garden/test.js experiments/nows/test.js experiments/lake/test.js experiments/atlas/test.js experiments/midnight/test.js experiments/letter/test.js experiments/pasts/test.js experiments/gray/test.js experiments/road/test.js experiments/dictionary/test.js experiments/bell/test.js experiments/council/test.js scripts/gallery.test.cjs
 ```
 
-The runnable suite has 107 tests covering model logic and selected simulated DOM interactions. Live browser smoke checks are documented in individual experiment READMEs; these are not a certification of all devices or browsers.
+The runnable suite has 115 tests covering model logic and selected simulated DOM interactions. Live browser smoke checks are documented in individual experiment READMEs; these are not a certification of all devices or browsers.
 
 ## Laboratory principles
 
