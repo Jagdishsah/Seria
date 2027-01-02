@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111b25">
+<title>The Wheel Between Photographs — Seria</title>
+<link rel="stylesheet" href="style.css?v=1">
+<script defer src="model.js?v=1"></script>
+<script defer src="app.js?v=1"></script>
+</head>
+<body><div class="wrap">
+<header><a href="../../index.html#directory">← Seria / Laboratory</a><span>Room 016 · Sampling</span></header>
+<main>
+<section class="hero"><div><p class="eyebrow">The chronophotographer's room</p><h1>The wheel<br><em>between photographs.</em></h1><p class="lead">A camera is a witness that closes its eyes. It can record every photograph correctly and still leave the journey between them unknown.</p></div><div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="70" fill="none" stroke="#73929e"/><circle cx="80" cy="80" r="57" fill="none" stroke="#637986" stroke-dasharray="1 7"/><path d="M80 80L80 20" stroke="#e9bf83" stroke-width="5" stroke-linecap="round"/><path d="M80 80L38 122" stroke="#a5d0cb" stroke-width="3" stroke-dasharray="3 5" stroke-linecap="round"/><circle cx="80" cy="80" r="6" fill="#e9bf83"/><circle cx="80" cy="20" r="5" fill="#e9bf83"/></svg></div></section>
+<noscript><p class="note">This room requires JavaScript for its interactive dial. At one exposure per second a wheel rotating 330° clockwise each second and one rotating 30° counterclockwise give exactly the same orientations in the camera's photographs.</p></noscript>
+<section class="instrument" aria-label="Sampling instrument">
+<div class="controls">
+<label for="speed">Actual angular speed <output id="speedLabel" for="speed">+330°/s</output><input type="range" id="speed" min="-720" max="720" step="30" value="330"><small>Negative = counterclockwise · positive = clockwise</small></label>
+<label for="rate">Camera sampling rate<select id="rate"><option value="1">1 exposure / second</option><option value="2">2 exposures / second</option><option value="3">3 exposures / second</option><option value="4">4 exposures / second</option><option value="6">6 exposures / second</option><option value="12">12 exposures / second</option></select><small>Always includes the beginning and end of one second.</small></label>
+<button id="reset">Reset instrument</button>
+</div>
+<section class="archive" aria-labelledby="archive-title">
+<div class="section-head"><div><p class="eyebrow">I · The evidence</p><h2 id="archive-title">A roll of photographs</h2></div><span class="stamp" id="frameCount">2 frames</span></div>
+<p class="muted">Each photograph records the orientation of one marked spoke. Select a frame to inspect that instant.</p>
+<div id="frames" class="frames" role="group" aria-label="Photograph times"></div>
+<div class="inference"><span>Shortest-turn reading of the photographs</span><strong id="apparent">−30°/s</strong><p id="apparentNote">If the wheel took the shortest arc between each pair of exposures, it would turn counterclockwise.</p></div>
+</section>
+<section class="comparison" aria-labelledby="compare-title">
+<div class="section-head"><div><p class="eyebrow">II · The possibilities</p><h2 id="compare-title">What the camera did not see</h2></div><span class="stamp" id="candidateCount">7 alternatives</span></div>
+<p class="muted" id="compatibility">Every listed constant speed produces the exact same photographs.</p>
+<label class="choice" for="alternative">Compare with another possible speed<select id="alternative"></select></label>
+<div class="dials">
+<div class="dial actual"><h3>Actual motion</h3><p id="actualSpeed" class="rate"></p><div id="actualDial" class="bigdial"></div><p id="actualAngle" class="angle"></p></div>
+<div class="dial other"><h3>Alternative motion</h3><p id="otherSpeed" class="rate"></p><div id="otherDial" class="bigdial"></div><p id="otherAngle" class="angle"></p></div>
+</div>
+<div class="time-control"><label for="time">Inspect one moment <output id="timeLabel" for="time">0.500 s</output></label><input id="time" type="range" min="0" max="120" step="1" value="60"><div class="scale"><span>0 seconds</span><span>1 second</span></div><div class="time-actions"><button id="midpoint">Between the first two photos</button><button id="next">Next recorded photo</button></div><p class="witness" id="witness" role="status"></p></div>
+</section>
+</section>
+<section class="afterword"><p class="eyebrow">The rule of the room</p><h2>One photograph is a fact.<br>Motion is an interpretation.</h2><p>At a rate of <i>f</i> exposures per second, constant angular speeds separated by an integer multiple of <b>360 × f degrees per second</b> give identical orientations at the exposure times. The shorter arc is an assumption, not a measurement. An exact half-turn makes even that assumption ambiguous. Faster sampling can reduce uncertainty when speed has a known bound.</p><p>Our toy instrument assumes instantaneous, noiseless samples of a single marked spoke, constant motion and identical starting orientation. Alternatives are limited to ±1,440°/s for this display. Without a physical speed bound, there are infinitely many other constant speeds. No live camera, animation, flashing, or real-world speed estimate is involved.</p></section>
+</main><footer><span>Seria · A small experiment in what measurements omit</span><a href="../../index.html#directory">Other rooms ↗</a></footer>
+</div></body></html>
